@@ -32,6 +32,8 @@ down arrow   → next slide, and so on
 
 The hotkey uses the current transition (e.g. fade), just like ENTER.
 
+On **Linux with Wayland**, OBS hotkeys only work with its window focused.
+
 Made for fixed scenes, whose names do not change. To use it with a scene generated
 by [Sequence to Scenes](https://github.com/rdemetrescu/obs-sequence-scripts), turn off
 that script's trail: its marks change the scene names.
@@ -89,3 +91,22 @@ back, or reload the scripts; this does not affect how it works.
 | Message | What to do |
 |---|---|
 | Hotkey scene not found | The listed scene no longer exists. Fix the name in the list or remove the row. |
+
+## Development
+
+The script is a single file, ready to load in OBS, but its texts come from
+`locale/` (one `.ini` file per language). `tools/sync.py` copies them into the
+script, between the `-- >>> BEGIN` and `-- <<< END` marks: do not edit that part in
+the script. After changing `locale/`, run:
+
+```
+python3 tools/sync.py           # updates the script
+python3 tools/sync.py --check   # only checks (also run on every push)
+```
+
+and click **↻ (Reload Scripts)** in OBS. The check also reports texts missing in a
+language and `%s` that differ between languages.
+
+To release a version, add its section to `CHANGELOG.md` (`## [1.2.0] - date`), then
+tag it (`git tag v1.2.0`) and push the tag. The Release workflow writes the version
+into the script and publishes it with the changelog notes.
