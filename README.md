@@ -3,12 +3,18 @@
 A Lua script for **OBS Studio 30+**: hotkeys that put a scene **straight into
 Program**, without touching the preview or the selection in the scene list.
 
-The problem: to put "Speaker full" on air you had to select it in the preview, and
-the selection in the scene list jumped there, losing your place in the slides (14,
-15, 16…).
+**The problem.** Imagine a talk presented in Studio Mode, with one scene per slide
+(`Talk 01`, `Talk 02`, …) and a scene with the speaker's camera in full screen
+(`Speaker full`). You go through the slides with the arrow keys in the scene list and
+press ENTER to put each one on air.
 
-The solution: a hotkey that puts the scene **straight into Program**, without going
-through the preview. The selection stays where it was.
+With `Talk 15` on air, you want to show the speaker for a moment. Normally you would
+select `Speaker full` in the scene list and press ENTER. But now the selection is on
+`Speaker full`, far from the slides: to continue, you have to scroll back and find
+`Talk 16`, in the middle of the talk.
+
+**The solution.** Give `Speaker full` a hotkey. It goes straight into Program, while
+the preview and the selection stay on the slides, ready for the next one.
 
 Setup (once):
 
@@ -23,10 +29,10 @@ Setup (once):
 Example of use:
 
 ```
-Talk 15 on air, you peek at 14/16/17 in the preview with the arrows
-[hotkey]     → Speaker full goes on air; the preview stays where it was
-arrows       → keep peeking at 16, 17…
-ENTER        → the preview's slide goes on air
+Talk 15 is on air and Talk 16 is selected in the preview
+[hotkey]     → Speaker full goes on air; the preview stays on Talk 16
+arrows       → look at other slides in the preview, if you want
+ENTER        → the slide in the preview goes on air
 down arrow   → next slide, and so on
 ```
 
