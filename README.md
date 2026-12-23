@@ -35,11 +35,13 @@ The hotkey uses the current transition (e.g. fade), just like ENTER.
 On **Linux with Wayland**, OBS hotkeys only work with its window focused.
 
 Made for fixed scenes, whose names do not change. To use it with a scene generated
-by [Sequence to Scenes](https://github.com/rdemetrescu/obs-sequence-scripts), turn off
+by [Sequence to Scenes](https://github.com/rdemetrescu/sequence-scripts-for-obs), turn off
 that script's trail: its marks change the scene names.
 
 If you rename a listed scene in OBS, the hotkey goes along. If the log says "Hotkey
 scene not found", the listed scene no longer exists.
+
+This is an independent project, not affiliated with or endorsed by the OBS Project.
 
 ## Requirements
 
@@ -91,6 +93,18 @@ back, or reload the scripts; this does not affect how it works.
 | Message | What to do |
 |---|---|
 | Hotkey scene not found | The listed scene no longer exists. Fix the name in the list or remove the row. |
+
+## Reporting bugs
+
+Open an [issue](https://github.com/rdemetrescu/direct-to-program-for-obs/issues) with what you did, what
+you expected and what happened. Include the OBS version, the operating system and the
+messages from the [log](#where-to-see-the-log).
+
+## Use of AI
+
+This script was developed with the help of Claude (Anthropic), which wrote much of the
+code, tests and documentation. The author defined the features and behavior and
+tested the script in OBS Studio.
 
 ## Development
 
