@@ -6,10 +6,10 @@ Program**, without touching the preview or the selection in the scene list.
 **The problem.** Imagine a talk presented in Studio Mode, with one scene per slide
 (`Talk 01`, `Talk 02`, …) and a scene with the speaker's camera in full screen
 (`Speaker full`). You go through the slides with the arrow keys in the scene list and
-press ENTER to put each one on air.
+put each one on air with the **Transition** button or the key you gave it.
 
 With `Talk 15` on air, you want to show the speaker for a moment. Normally you would
-select `Speaker full` in the scene list and press ENTER. But now the selection is on
+select `Speaker full` in the scene list and transition. But now the selection is on
 `Speaker full`, far from the slides: to continue, you have to scroll back and find
 `Talk 16`, in the middle of the talk.
 
@@ -32,11 +32,15 @@ Example of use:
 Talk 15 is on air and Talk 16 is selected in the preview
 [hotkey]     → Speaker full goes on air; the preview stays on Talk 16
 arrows       → look at other slides in the preview, if you want
-ENTER        → the slide in the preview goes on air
+[Transition] → the slide in the preview goes on air
 down arrow   → next slide, and so on
 ```
 
-The hotkey uses the current transition (e.g. fade), just like ENTER.
+The arrows need the focus on the scene list: if they stop working, click a scene there.
+
+The hotkey uses the current transition (e.g. fade), just like the **Transition**
+button. That button has no key by default; to set one, look for `Transition` in
+**Settings → Hotkeys**.
 
 On **Linux with Wayland**, OBS hotkeys only work with its window focused.
 
