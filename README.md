@@ -24,7 +24,9 @@ Setup (once):
    scene shows up as `Direct to Program: ‹scene› (keep preview)`. Set the key
    there (e.g. F12 or a Stream Deck button).
 3. Recommended: in the gear next to the **Transition** button, uncheck
-   **Swap Preview/Program Scenes After Transitioning**.
+   **Swap Preview/Program Scenes After Transitioning**. With it on, the
+   preview shows another scene for an instant, until the script puts it back at the end
+   of the transition.
 
 Example of use:
 
@@ -41,6 +43,10 @@ The arrows need the focus on the scene list: if they stop working, click a scene
 The hotkey uses the current transition (e.g. fade), just like the **Transition**
 button. That button has no key by default; to set one, look for `Transition` in
 **Settings → Hotkeys**.
+
+If the scene is already in Program, the hotkey transitions to it again. That puts on air
+the changes you made to the scene in the meantime (e.g. a camera you moved), whatever is
+in the preview.
 
 On **Linux with Wayland**, OBS hotkeys only work with its window focused.
 
@@ -91,6 +97,10 @@ itself, also with a warning.
 If you rename the scene in OBS, the list follows by itself. The Scripts window may
 keep showing the old name until you edit the list, select another script and come
 back, or reload the scripts; this does not affect how it works.
+
+If you remove a scene from the list, its hotkey stops working. The key is remembered: add
+the scene back and it works again. To forget it, clear the key in **Settings → Hotkeys**
+before removing the scene.
 
 ## Where to see the log
 

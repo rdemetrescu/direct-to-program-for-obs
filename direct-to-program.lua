@@ -12,7 +12,8 @@ preview: the selection in the scene list stays where the operator left it.
      (gear of the Transition button). With that option on, the script puts
      the preview back where it was as soon as the transition ends.
   3. Renaming a listed scene in OBS updates the list and keeps its hotkey.
-  4. Removing a scene from the list keeps its hotkey, in case it comes back.
+  4. Removing a scene from the list disables its hotkey; its key is remembered,
+     in case the scene comes back.
   5. Made for fixed scenes, whose names do not change. To use it with a scene
      of sequence-to-scenes.lua, turn off that script's trail: the trail
      marks change the scene names.
@@ -82,9 +83,10 @@ local MSG = {}
 -- <<< END locale/*.ini
 
 -- --------------------------------------------------------------------------
--- Scene list on the script screen, language and hotkey keys
+-- Scene list on the script screen, language and hotkey keys. The sequence scripts
+-- (sequence-scripts-for-obs, common/shared.lua) have a similar copy of these routines:
+-- a fix here may be needed there too.
 -- --------------------------------------------------------------------------
-
 
 local function trim(s)
     return (s:gsub("^%s+", ""):gsub("%s+$", ""))
@@ -261,6 +263,23 @@ local function add_language_option(props)
     end)
 end
 
+-- A warning on screen, hidden until set_warning gives it a text
+local function add_warning(props, name)
+    local warning = obs.obs_properties_add_text(props, name, "", obs.OBS_TEXT_INFO)
+    obs.obs_property_text_set_info_type(warning, obs.OBS_TEXT_INFO_WARNING)
+    obs.obs_property_set_visible(warning, false)
+end
+
+-- Changes the text of a warning ("" hides it). Returns true if it changed and the screen
+-- must be redrawn.
+local function set_warning(props, name, text)
+    local warning = obs.obs_properties_get(props, name)
+    if (obs.obs_property_description(warning) or "") == text then return false end
+    obs.obs_property_set_description(warning, text)
+    obs.obs_property_set_visible(warning, text ~= "")
+    return true
+end
+
 -- Shows on screen the listed names that match no scene and the ones removed as
 -- duplicates (or hides the warning). Returns true if the warning changed and the
 -- screen must be redrawn.
@@ -277,12 +296,7 @@ local function update_warning(props, settings)
         sentences[#sentences + 1] = MSG.duplicate_removed .. in_bold(duplicates) .. "."
         duplicates = {}
     end
-    local text = table.concat(sentences, "<br>")
-    local warning = obs.obs_properties_get(props, "name_warning")
-    if (obs.obs_property_description(warning) or "") == text then return false end
-    obs.obs_property_set_description(warning, text)
-    obs.obs_property_set_visible(warning, text ~= "")
-    return true
+    return set_warning(props, "name_warning", table.concat(sentences, "<br>"))
 end
 
 -- Puts the scene list on screen and, below it, the warning about bad names
@@ -296,9 +310,7 @@ local function add_list(props, settings)
         list_fixed = false
         return update_warning(ps, new_settings) or redraw
     end)
-    local warning = obs.obs_properties_add_text(props, "name_warning", "", obs.OBS_TEXT_INFO)
-    obs.obs_property_text_set_info_type(warning, obs.OBS_TEXT_INFO_WARNING)
-    obs.obs_property_set_visible(warning, false)
+    add_warning(props, "name_warning")
     redraw_with("name_warning", function(_, ps, s) update_warning(ps, s) end)
     if settings then update_warning(props, settings) end
 end
@@ -318,7 +330,6 @@ local function save_hotkey(settings, key, id)
     obs.obs_data_set_array(settings, key, keys)
     obs.obs_data_array_release(keys)
 end
-
 
 -- --------------------------------------------------------------------------
 -- Scene straight to Program
@@ -395,12 +406,10 @@ local function scene_name(func)
 end
 
 local function put_on_air(name)
-    local scene = obs.obs_get_source_by_name(name)
-    if not scene then
+    if not scene_exists(name) then
         log(obs.LOG_ERROR, nil, MSG.hotkey_scene_missing:format(name))
         return
     end
-    obs.obs_source_release(scene)
 
     if obs.obs_frontend_preview_program_mode_active() then
         local preview = scene_name("get_current_preview_scene")
