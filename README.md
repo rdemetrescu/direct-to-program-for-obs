@@ -46,7 +46,8 @@ button. That button has no key by default; to set one, look for `Transition` in
 
 If the scene is already in Program, the hotkey transitions to it again. That puts on air
 the changes you made to the scene in the meantime (e.g. a camera you moved), whatever is
-in the preview.
+in the preview. This needs **Duplicate Scene** checked, as it is by default, in the gear
+next to the **Transition** button; with it off, changes to the scene on air show at once.
 
 On **Linux with Wayland**, OBS hotkeys only work with its window focused.
 
@@ -55,7 +56,8 @@ by [Sequence to Scenes](https://github.com/rdemetrescu/sequence-scripts-for-obs)
 that script's trail: its marks change the scene names.
 
 If you rename a listed scene in OBS, the hotkey goes along. If the log says "Hotkey
-scene not found", the listed scene no longer exists.
+scene not found", the listed scene no longer exists, or the name belongs to a source and
+not to a scene.
 
 This is an independent project, not affiliated with or endorsed by the OBS Project.
 
@@ -112,7 +114,7 @@ before removing the scene.
 
 | Message | What to do |
 |---|---|
-| Hotkey scene not found | The listed scene no longer exists. Fix the name in the list or remove the row. |
+| Hotkey scene not found | The listed scene no longer exists, or the name belongs to a source (e.g. an image) and not to a scene. Fix the name in the list or remove the row. |
 
 ## Reporting bugs
 
